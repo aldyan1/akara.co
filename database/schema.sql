@@ -1,0 +1,142 @@
+-- Database Schema for AKARA.CO
+-- Created based on erp.md and prd.md specifications
+
+CREATE DATABASE IF NOT EXISTS `akara_co`;
+USE `akara_co`;
+
+-- Users Table
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `full_name` VARCHAR(255) NOT NULL,
+  `email` VARCHAR(255) UNIQUE NOT NULL,
+  `phone` VARCHAR(20) DEFAULT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `role` VARCHAR(50) DEFAULT 'customer', -- 'admin' or 'customer'
+  `avatar` VARCHAR(255) DEFAULT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Categories Table
+CREATE TABLE IF NOT EXISTS `categories` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL,
+  `slug` VARCHAR(100) UNIQUE NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `image` LONGTEXT DEFAULT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Products Table
+CREATE TABLE IF NOT EXISTS `products` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `category_id` INT DEFAULT NULL,
+  `name` VARCHAR(255) NOT NULL,
+  `slug` VARCHAR(255) UNIQUE NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `price` DECIMAL(12, 2) NOT NULL,
+  `promo_price` DECIMAL(12, 2) DEFAULT NULL,
+  `stock` INT DEFAULT 0,
+  `frame_type` VARCHAR(100) DEFAULT NULL,
+  `color` VARCHAR(100) DEFAULT NULL,
+  `subcategory` VARCHAR(255) DEFAULT NULL,
+  `thumbnail` LONGTEXT DEFAULT NULL,
+  `status` VARCHAR(50) DEFAULT 'active',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Product Images Table
+CREATE TABLE IF NOT EXISTS `product_images` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `product_id` INT NOT NULL,
+  `image_url` LONGTEXT NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Promos Table
+CREATE TABLE IF NOT EXISTS `promos` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `discount_percent` INT NOT NULL,
+  `start_date` DATE NOT NULL,
+  `end_date` DATE NOT NULL,
+  `status` VARCHAR(50) DEFAULT 'active',
+  `image` LONGTEXT DEFAULT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Banners Table
+CREATE TABLE IF NOT EXISTS `banners` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `subtitle` VARCHAR(255) DEFAULT NULL,
+  `image` LONGTEXT NOT NULL,
+  `button_text` VARCHAR(100) DEFAULT NULL,
+  `button_link` VARCHAR(255) DEFAULT NULL,
+  `status` VARCHAR(50) DEFAULT 'active',
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Orders Table
+CREATE TABLE IF NOT EXISTS `orders` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `order_number` VARCHAR(100) UNIQUE NOT NULL,
+  `subtotal` DECIMAL(12, 2) NOT NULL,
+  `shipping_cost` DECIMAL(12, 2) NOT NULL,
+  `total_amount` DECIMAL(12, 2) NOT NULL,
+  `payment_method` VARCHAR(100) NOT NULL,
+  `payment_status` VARCHAR(50) DEFAULT 'Menunggu Pembayaran',
+  `status` VARCHAR(50) DEFAULT 'Menunggu',
+  `return_status` VARCHAR(50) DEFAULT 'Tidak Ada',
+  `cancel_status` VARCHAR(50) DEFAULT 'Tidak Ada',
+  `cancel_reason` TEXT DEFAULT NULL,
+  `refund_reason` TEXT DEFAULT NULL,
+  `tracking_number` VARCHAR(100) DEFAULT NULL,
+  `recipient_name` VARCHAR(255) NOT NULL,
+  `recipient_phone` VARCHAR(20) NOT NULL,
+  `province` VARCHAR(100) NOT NULL,
+  `city` VARCHAR(100) NOT NULL,
+  `address` TEXT NOT NULL,
+  `postal_code` VARCHAR(10) NOT NULL,
+  `midtrans_order_id` VARCHAR(255) DEFAULT NULL,
+  `snap_token` VARCHAR(255) DEFAULT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Order Items Table
+CREATE TABLE IF NOT EXISTS `order_items` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `order_id` INT NOT NULL,
+  `product_id` INT DEFAULT NULL,
+  `product_name` VARCHAR(255) NOT NULL,
+  `product_price` DECIMAL(12, 2) NOT NULL,
+  `quantity` INT NOT NULL,
+  `subtotal` DECIMAL(12, 2) NOT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`order_id`) REFERENCES `orders`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Reviews Table
+CREATE TABLE IF NOT EXISTS `reviews` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT DEFAULT NULL, -- Nullable to allow ON DELETE SET NULL
+  `product_id` INT NOT NULL,
+  `name` VARCHAR(255) NOT NULL,
+  `rating` INT NOT NULL,
+  `comment` TEXT DEFAULT NULL,
+  `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  FOREIGN KEY (`product_id`) REFERENCES `products`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

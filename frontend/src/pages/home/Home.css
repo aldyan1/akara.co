@@ -1,0 +1,421 @@
+.homepage-container {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding-bottom: 80px;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  gap: 20px;
+  height: 520px;
+  margin-top: 20px;
+  position: relative;
+}
+
+.hero-slider-wrapper {
+  flex: 1;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(26, 26, 26, 0.7) 0%, rgba(26, 26, 26, 0.3) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 10;
+  padding: 0 60px !important;
+  color: var(--primary-color);
+  text-align: left;
+}
+
+.hero-brand-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-top: 10px;
+  margin-bottom: 15px;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  max-width: 500px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--secondary-color);
+  margin-bottom: 30px;
+  max-width: 450px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.hero-button-row {
+  display: flex;
+  gap: 16px;
+}
+
+.hero-button-row .btn-secondary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.hero-button-row .btn-secondary:hover {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+/* Slider Controls */
+.slider-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--primary-color);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: var(--transition-smooth);
+}
+
+.slider-nav-btn:hover {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 25px;
+  left: 60px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+
+.slider-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.slider-dots .dot.active {
+  background-color: var(--accent-color);
+  width: 28px;
+}
+
+/* Hero Benefits Bar */
+.hero-benefits-bar {
+  margin-top: -48px; /* Very small gap below the hero banner */
+  margin-bottom: -60px; /* Clings to categories below */
+}
+
+.benefits-bar-card {
+  background-color: var(--primary-color); /* White background to stand out from web background */
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 24px 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  box-shadow: var(--shadow-sm); /* Soft luxury shadow */
+}
+
+.benefits-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px;
+}
+
+.benefits-bar-item:not(:last-child) {
+  border-right: 1px solid var(--border-color);
+}
+
+.benefit-bar-text {
+  text-align: left;
+}
+
+.benefit-bar-text h4 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.benefit-bar-text p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Category Grid Section */
+.categories-grid-section {
+  padding-top: 20px;
+}
+
+.section-header-centered {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sub-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
+
+.section-header-centered h2 {
+  font-size: 2rem;
+  font-family: var(--font-heading);
+  margin-top: 6px;
+}
+
+.categories-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Product Section General */
+.product-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.view-all-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.view-all-link:hover {
+  color: var(--accent-color);
+}
+
+.products-carousel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* Special Offer Section */
+.special-offer-section {
+  padding: 10px 0;
+}
+
+.offer-banner-wrapper {
+  background-color: var(--secondary-color);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.offer-text-content {
+  padding: 60px 80px;
+  text-align: left;
+}
+
+.offer-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
+
+.offer-title {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  margin-top: 10px;
+  margin-bottom: 15px;
+  color: var(--text-color);
+}
+
+.offer-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.offer-image-side {
+  height: 100%;
+  width: 100%;
+}
+
+.offer-promo-img {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+  .products-carousel-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .products-carousel-grid > *:last-child {
+    display: none; /* Hide 5th product on small screens */
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    flex-direction: column;
+    height: auto;
+    padding: 0 24px;
+  }
+  .hero-slider-wrapper {
+    flex: none;
+    width: 100%;
+    height: 400px;
+  }
+  .hero-slide-content {
+    padding: 0 40px !important;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .benefits-bar-card {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  .benefits-bar-item:nth-child(2) {
+    border-right: none;
+  }
+  .categories-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .offer-text-content {
+    padding: 40px;
+  }
+  .offer-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-slider-wrapper {
+    flex: none;
+    width: 100%;
+    height: 320px;
+  }
+  .hero-slide-content {
+    padding: 0 24px !important;
+  }
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  .slider-nav-btn {
+    display: none;
+  }
+  .slider-dots {
+    left: 24px;
+  }
+  .benefits-bar-card {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .benefits-bar-item {
+    border-right: none !important;
+    padding: 10px 0;
+  }
+  .products-carousel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .offer-banner-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .offer-image-side {
+    height: 250px;
+  }
+  .offer-text-content {
+    padding: 30px 20px;
+  }
+}

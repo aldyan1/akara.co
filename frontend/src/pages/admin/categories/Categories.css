@@ -1,0 +1,7 @@
+/* Custom styles for Admin Categories */
+.admin-products-table code {
+  background-color: var(--secondary-color);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}

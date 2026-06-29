@@ -1,0 +1,259 @@
+/* Admin Products Table Styles */
+.admin-products-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  text-align: left;
+}
+
+.products-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-title-row h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.flex-align {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Card Table Wrapper */
+.admin-table-card {
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.admin-products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-products-table th {
+  background-color: var(--secondary-color);
+  padding: 14px 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.admin-products-table td {
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+  vertical-align: middle;
+}
+
+.admin-products-table tr:hover td {
+  background-color: #FAF8F5;
+}
+
+.table-product-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--secondary-color);
+}
+
+.table-product-name {
+  font-weight: 600;
+}
+
+/* Stock Badges */
+.stock-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.stock-high {
+  background-color: #E6FFFA;
+  color: #234E52;
+}
+
+.stock-low {
+  background-color: #FFF5F5;
+  color: #742A2A;
+}
+
+/* Actions Cell */
+.action-buttons-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-table-action {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  transition: var(--transition-fast);
+}
+
+.btn-edit {
+  color: #3182CE;
+  background-color: #EBF8FF;
+}
+
+.btn-edit:hover {
+  background-color: #3182CE;
+  color: #FFFFFF;
+}
+
+.btn-delete {
+  color: var(--error-color);
+  background-color: #FFF5F5;
+}
+
+.btn-delete:hover {
+  background-color: var(--error-color);
+  color: #FFFFFF;
+}
+
+/* Modal Styles */
+.admin-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2000;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.admin-modal-box {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 550px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+}
+
+.admin-modal-header h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.close-modal-btn {
+  color: var(--text-muted);
+}
+
+.close-modal-btn:hover {
+  color: var(--text-color);
+}
+
+.admin-modal-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-form-fields {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.form-row-admin {
+  display: flex;
+  gap: 16px;
+}
+
+.form-group-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.form-group-admin label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.form-group-admin input,
+.form-group-admin select,
+.form-group-admin textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-color);
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+}
+
+.form-group-admin input:focus,
+.form-group-admin select:focus,
+.form-group-admin textarea:focus {
+  border-color: var(--accent-color);
+  background-color: #FFFFFF;
+}
+
+.admin-modal-actions {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background-color: var(--secondary-color);
+}
+
+@keyframes modalScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .admin-products-table th:nth-child(4),
+  .admin-products-table td:nth-child(4),
+  .admin-products-table th:nth-child(5),
+  .admin-products-table td:nth-child(5) {
+    display: none; /* Hide prices on mobile screens */
+  }
+}

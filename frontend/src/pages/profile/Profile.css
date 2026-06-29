@@ -1,0 +1,211 @@
+/* Customer Profile Page Styles */
+.profile-page-container {
+  padding-top: 30px;
+  padding-bottom: 80px;
+  text-align: left;
+}
+
+.profile-page-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+.profile-page-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Sidebar Nav */
+.profile-sidebar-nav {
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-brief-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.profile-avatar-large {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.brief-details h4 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.brief-details p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.profile-sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.profile-nav-link:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.profile-nav-link.active {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.nav-divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 10px 0;
+}
+
+.profile-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--error-color);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  width: 100%;
+}
+
+.profile-logout-btn:hover {
+  background-color: #FFF5F5;
+}
+
+/* Content Box */
+.profile-content-box {
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-content-box h3 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.profile-content-box .subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.profile-content-box .divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 16px 0 24px 0;
+}
+
+.profile-status-alert {
+  background-color: #EBF8FF;
+  border-left: 4px solid var(--accent-color);
+  color: #2B6CB0;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+}
+
+.form-group-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group-profile label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-group-profile input {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-color);
+  font-size: 0.85rem;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.form-group-profile input:focus {
+  background-color: var(--primary-color);
+  border-color: var(--accent-color);
+}
+
+.disabled-input {
+  background-color: var(--secondary-color) !important;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.w-fit {
+  width: fit-content;
+}
+
+/* Guard Unauthorized Page */
+.profile-unauthorized {
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .profile-page-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}

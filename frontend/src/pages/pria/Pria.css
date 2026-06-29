@@ -1,0 +1,288 @@
+/* Category Page Styles */
+.category-page-container {
+  padding-top: 30px;
+  padding-bottom: 80px;
+}
+
+.breadcrumbs {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.breadcrumbs a {
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent-color);
+}
+
+.breadcrumbs span {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.category-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+.category-page-title {
+  font-size: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-align: left;
+}
+
+/* Sorting Box */
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.sort-wrapper label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.select-custom-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-custom-wrapper select {
+  appearance: none;
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 36px 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-color);
+  outline: none;
+  cursor: pointer;
+  min-width: 160px;
+  transition: var(--transition-smooth);
+}
+
+.select-custom-wrapper select:focus {
+  border-color: var(--accent-color);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Layout */
+.category-content-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Sidebar Filter */
+.filter-sidebar {
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: left;
+}
+
+.sidebar-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.sidebar-filter-header h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.reset-filter-btn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.reset-filter-btn:hover {
+  color: var(--accent-hover);
+}
+
+.filter-group {
+  margin-bottom: 25px;
+}
+
+.filter-group h4 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.checkbox-item:hover {
+  color: var(--text-color);
+}
+
+.checkbox-item input[type="checkbox"] {
+  margin-right: 10px;
+  accent-color: var(--accent-color);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  flex: 1;
+}
+
+.checkbox-count {
+  font-size: 0.75rem;
+  color: #A09D9C;
+}
+
+/* Price Range Slider */
+.price-slider-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-range-slider {
+  width: 100%;
+  accent-color: var(--accent-color);
+  height: 6px;
+  background-color: var(--secondary-color);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.price-range-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* Product Grid Area */
+.category-product-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.search-result-info {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--secondary-color);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+}
+
+.product-count-badge {
+  background-color: var(--text-color);
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+.category-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.empty-category-products {
+  text-align: center;
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.empty-category-products p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 350px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .category-content-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .filter-sidebar {
+    display: none; /* In production we would build a slide-out modal filter. For this display we keep it clean or make a toggle. */
+  }
+}
+
+@media (max-width: 768px) {
+  .category-page-title {
+    font-size: 1.6rem;
+  }
+  .category-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
